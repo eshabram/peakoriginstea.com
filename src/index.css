@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --clay: #b36b3f;
+  --sage: #5c6f4f;
+  --fern: #3d4f3a;
+  --sand: #f2e6d7;
+  --cream: #fff9f1;
+  --ink: #1f231d;
+  --muted: #6d6a62;
+  font-family: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
