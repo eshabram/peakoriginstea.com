@@ -1,7 +1,4 @@
 import { Link } from 'react-router-dom'
-import { products } from '../data/products'
-
-const spotlight = products.slice(0, 3)
 
 const Home = () => (
   <div className="stack gap-xl">
@@ -15,16 +12,15 @@ const Home = () => (
         </p>
         <div className="cta-row">
           <Link className="btn primary" to="/retail">
-            Shop teas
+            Shop oolongs
           </Link>
-          <Link className="btn ghost" to="/membership">
-            Join membership
+          <Link className="btn ghost" to="/contact">
+            See market schedule
           </Link>
         </div>
         <div className="hero-badges">
           <span className="pill ghost">High mountain oolongs</span>
           <span className="pill ghost">Monterey County markets (and beyond)</span>
-          <span className="pill ghost">Direct relationships</span>
         </div>
       </div>
       <div className="hero-panel">
@@ -35,70 +31,42 @@ const Home = () => (
               alt="Peak Origins Tea logo"
               className="hero-logo"
             />
-            <p className="muted">Small-batch tea studio</p>
+            <p className="muted">Carmel Valley based · Market tastings</p>
           </div>
-          <p className="muted">Market tasting this week</p>
+          <p className="muted">This week’s pour</p>
           <h3>Misty High Mountain</h3>
           <p className="muted">Orchid, cream, misty pine · Hot + iced</p>
           <div className="chip-row">
-            <span className="pill solid">Limited elevation</span>
             <span className="pill solid">Spring harvest</span>
+            <span className="pill ghost">Pickup available</span>
           </div>
-          <Link className="text-link" to="/retail">
-            Pre-order for pickup →
+          <Link className="text-link" to="/contact">
+            Get market times →
           </Link>
         </div>
       </div>
     </section>
 
-    <section className="card-grid">
-      <div className="section-header">
-        <p className="eyebrow">Offerings</p>
-        <h2>Oolongs first, then a growing shelf of single origin teas.</h2>
-        <p className="muted">
-          High mountain oolongs from Taiwan, plus seasonal greens, chai, matcha, and
-          brewing tools like gaiwans, tea sets, and strainers.
-        </p>
-      </div>
-      <div className="grid">
-        {spotlight.map((item) => (
-          <article key={item.id} className="product-card">
-            <div className="badge">{item.badge}</div>
-            <h3>{item.name}</h3>
-            <p className="muted">{item.description}</p>
-            <p className="notes">{item.notes}</p>
-            <div className="card-footer">
-              <span>${item.price}</span>
-              <Link to="/retail" className="text-link">
-                Add to cart →
-              </Link>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
     <section className="feature-rows">
-      <div className="feature-card">
-        <p className="eyebrow">Membership</p>
-        <h3>Members get early access and sample kits for new lots.</h3>
-        <p className="muted">
-          Pick a tier for seasonal sample flights, pre-orders for market pickup, and first dibs on
-          limited oolongs.
-        </p>
-        <Link className="btn primary" to="/membership">
-          Explore membership
-        </Link>
-      </div>
       <div className="feature-card">
         <p className="eyebrow">Farmers markets</p>
         <h3>Hot and iced pours, tasting flights, and brew gear on-site.</h3>
         <p className="muted">
-          Come taste with us at Monterey County farmers markets (and beyond). We pour by the cup,
-          brew flights, and share sourcing stories from Taiwan and beyond.
+          Meet us at Monterey County markets (and beyond). We pour by the cup, brew small flights,
+          and share sourcing stories from Taiwan and upcoming single-origin lots.
         </p>
         <Link className="text-link" to="/contact">
           Get the market schedule →
+        </Link>
+      </div>
+      <div className="feature-card">
+        <p className="eyebrow">Membership</p>
+        <h3>Early drops and sample kits for new teas.</h3>
+        <p className="muted">
+          First access to limited oolongs and small sample sets so you can taste before buying bags.
+        </p>
+        <Link className="text-link" to="/membership">
+          View tiers →
         </Link>
       </div>
     </section>

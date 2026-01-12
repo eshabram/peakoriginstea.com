@@ -2,8 +2,8 @@ import { useStore } from '../context/StoreContext.jsx'
 
 const tiers = [
   {
-    id: 'explorer',
-    name: 'Explorer',
+    id: 'base',
+    name: 'Base',
     price: '$15 / mo',
     perks: [
       'Monthly curated sample flight',
@@ -12,8 +12,8 @@ const tiers = [
     ],
   },
   {
-    id: 'resident',
-    name: 'Resident',
+    id: 'ascending',
+    name: 'Ascending',
     price: '$32 / mo',
     perks: [
       'Two 50g bags each month',
@@ -22,12 +22,12 @@ const tiers = [
     ],
   },
   {
-    id: 'summit',
-    name: 'Summit',
+    id: 'peak',
+    name: 'Peak',
     price: '$58 / mo',
     perks: [
-      'Quarterly reserve allocations',
-      'Ceramic pairings each season',
+      'Monthly reserve/high-mountain oolong',
+      'Ceramic or gaiwan add-on pricing',
       'Guided tastings at markets/pop-ups',
     ],
   },
