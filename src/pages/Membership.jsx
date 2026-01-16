@@ -2,33 +2,24 @@ import { useStore } from '../context/StoreContext.jsx'
 
 const tiers = [
   {
-    id: 'base',
-    name: 'Base',
-    price: '$15 / mo',
+    id: 'origin',
+    name: 'Origin',
+    price: '$20 per drop',
     perks: [
-      'Monthly curated sample flight',
-      'Brew guides + water recipes',
-      'Early notice on market tastings',
-    ],
-  },
-  {
-    id: 'ascending',
-    name: 'Ascending',
-    price: '$32 / mo',
-    perks: [
-      'Two 50g bags each month',
-      'Priority on limited drops',
-      'Reserve for market pickup',
+      'Quarterly tea drop (2 × 1oz bags)',
+      'Two premium high-mountain selections',
+      'Market pickup bonus: 0.5oz sample',
     ],
   },
   {
     id: 'peak',
     name: 'Peak',
-    price: '$58 / mo',
+    price: '$45 per drop',
     perks: [
-      'Monthly reserve/high-mountain oolong',
-      'Ceramic or gaiwan add-on pricing',
-      'Guided tastings at markets/pop-ups',
+      'Quarterly tea drop (2 × 2oz bags)',
+      'Two premium high-mountain selections',
+      'Priority access to limited lots',
+      'Market pickup bonus: 0.5oz sample',
     ],
   },
 ]
@@ -40,10 +31,10 @@ const Membership = () => {
     <div className="stack gap-xl">
       <section className="section-header">
         <p className="eyebrow">Membership</p>
-        <h2>Early access, sample kits, and pre-orders for market pickup.</h2>
+        <h2>Quarterly drops of Taiwanese teas.</h2>
         <p className="muted">
-          Select a tier that fits your ritual. Adjust anytime. Members receive first access to new
-          high mountain oolongs, taste kits, and options to reserve bags for pickup.
+          We release new teas in quarterly drops based on availability. Members are billed per drop
+          and matched to preferred roast levels and styles, with first access to limited lots.
         </p>
       </section>
 
@@ -66,7 +57,7 @@ const Membership = () => {
               className="btn primary"
               onClick={() => setMemberTier(tier.name)}
             >
-              {memberTier === tier.name ? 'Selected' : 'Choose tier'}
+              {memberTier === tier.name ? 'Selected' : 'Request tier'}
             </button>
           </article>
         ))}
@@ -76,7 +67,7 @@ const Membership = () => {
         <p className="eyebrow">Questions</p>
         <h3>Not sure where to start?</h3>
         <p className="muted">
-          Tell us your favorite flavors and we will pair you with the right teas and water recipe.
+          Tell us your preferred roast levels or styles and we will match you to upcoming drops.
         </p>
         <form
           className="form-grid"
@@ -97,7 +88,7 @@ const Membership = () => {
             <textarea
               name="preferences"
               rows="3"
-              placeholder="Green, roasted oolong, chai spice level, sweetness..."
+              placeholder="Light roast, charcoal, high mountain, oxidation level, caffeine..."
             />
           </label>
           <button type="submit" className="btn primary">

@@ -43,7 +43,7 @@ const Contact = () => (
       <div className="panel-card">
         <p className="eyebrow">Where to find us</p>
         <h3>Farmers markets across Monterey County (and beyond)</h3>
-        <p className="muted">Hot + iced pours, tasting flights, brewing tools.</p>
+        <p className="muted">Hot + iced pours, tastings, brewing tools.</p>
         <div className="chip-row">
           <span className="pill solid">Carmel Valley based</span>
           <span className="pill ghost">Monterey County + pop-ups</span>

@@ -2,11 +2,11 @@ const About = () => (
   <div className="stack gap-xl">
     <section className="section-header">
       <p className="eyebrow">Our story</p>
-      <h2>Peak Origins is a tea studio rooted in high mountain oolongs.</h2>
+      <h2>Peak Origins is a family-run tea company rooted in Taiwanese tea.</h2>
       <p className="muted">
-        We partner directly with growers in Taiwan (and select origins to come) who share harvest
-        data transparently. Each lot is cupped in-house, rested for balance, and shared with clear
-        brewing notes so you can taste what the farmer intended.
+        Born and raised in Carmel Valley, we source exclusively from Taiwan across traditional
+        styles, including black tea. Each lot is tasted in-house and only chosen if we would drink
+        it every day.
       </p>
     </section>
 
@@ -15,27 +15,28 @@ const About = () => (
         <p className="eyebrow">Sourcing</p>
         <h3>Relationships first.</h3>
         <p className="muted">
-          We work directly with producers in Taiwan and will expand to single origin lots like Assam
-          and Ceylon as we grow. Every tea we share includes elevation, cultivar, farmer, and
-          harvest window.
+          We source across Taiwan, focusing on premium seasonal lots, often spring and winter. We
+          seek out organic teas when they are available, but most of our lineup is conventional. We
+          concentrate on single varietal, single origin selections, while keeping room for standout
+          blends and styles.
         </p>
         <ul className="checklist">
-          <li>Small, traceable lots</li>
-          <li>Direct relationships with farmers</li>
-          <li>Transparent harvest details</li>
+          <li>Taiwan-only sourcing</li>
+          <li>Seasonal, premium-focused selection</li>
+          <li>Quality we would drink daily</li>
         </ul>
       </div>
       <div className="panel-card">
         <p className="eyebrow">Craft</p>
-        <h3>Brew with clarity.</h3>
+        <h3>Brew with tradition.</h3>
         <p className="muted">
-          We cup and calibrate each lot, then share simple brew guides—gongfu and western—to make it
-          easy at home or on the road.
+          With training in traditional styles, we teach customers how to brew each tea well. Our
+          market tastings are hands-on, designed to build confidence in classic techniques.
         </p>
         <ul className="checklist">
-          <li>Gongfu + western brew guides</li>
-          <li>Market tastings with guided flights</li>
-          <li>Flavor notes that stay true to origin</li>
+          <li>Traditional brewing guidance</li>
+          <li>Market tastings that teach technique</li>
+          <li>Answers to sourcing and brew questions</li>
         </ul>
       </div>
     </section>

@@ -1,14 +1,33 @@
 import { Link } from 'react-router-dom'
+import { products } from '../data/products'
+
+const getWeeklyPour = (items, date = new Date()) => {
+  if (!items.length) return null
+  const baseMonday = new Date(2024, 0, 1)
+  const day = date.getDay()
+  const diffToMonday = day === 0 ? -6 : 1 - day
+  const monday = new Date(date)
+  monday.setHours(0, 0, 0, 0)
+  monday.setDate(monday.getDate() + diffToMonday)
+  const weeksSinceBase = Math.floor((monday - baseMonday) / (7 * 24 * 60 * 60 * 1000))
+  const index = ((weeksSinceBase % items.length) + items.length) % items.length
+  return items[index]
+}
+
+const weeklyPour = getWeeklyPour(
+  products.filter((product) => product.category === 'Tea' && product.active)
+)
 
 const Home = () => (
   <div className="stack gap-xl">
     <section className="hero">
       <div className="hero-copy">
         <p className="eyebrow">Peak Origins Tea</p>
-        <h1>Premium high mountain oolongs, expanding into single origin teas.</h1>
+        <h1>Premium high mountain oolongs and single origin Taiwanese teas.</h1>
         <p className="lead">
-          Directly sourced from Taiwan and select origins. Taste hot and iced pours at farmers
-          markets around California, and bring home the lots you love.
+          Directly sourced from Taiwan with a rotating selection of single origin and single-farm
+          lots. Taste hot and iced pours at farmers markets around California, and bring home the
+          lots you love.
         </p>
         <div className="cta-row">
           <Link className="btn primary" to="/retail">
@@ -34,10 +53,12 @@ const Home = () => (
             <p className="muted">Carmel Valley based · Market tastings</p>
           </div>
           <p className="muted">This week’s pour</p>
-          <h3>Misty High Mountain</h3>
-          <p className="muted">Orchid, cream, misty pine · Hot + iced</p>
+          <h3>{weeklyPour?.name ?? 'Check back soon'}</h3>
+          <p className="muted">
+            {weeklyPour?.notes ? `${weeklyPour.notes} · Hot + iced` : 'Hot + iced'}
+          </p>
           <div className="chip-row">
-            <span className="pill solid">Spring harvest</span>
+            {weeklyPour?.badge && <span className="pill solid">{weeklyPour.badge}</span>}
             <span className="pill ghost">Pickup available</span>
           </div>
           <Link className="text-link" to="/contact">
@@ -50,10 +71,10 @@ const Home = () => (
     <section className="feature-rows">
       <div className="feature-card">
         <p className="eyebrow">Farmers markets</p>
-        <h3>Hot and iced pours, tasting flights, and brew gear on-site.</h3>
+        <h3>Hot and iced pours, tastings, and brew gear on-site.</h3>
         <p className="muted">
-          Meet us at Monterey County markets (and beyond). We pour by the cup, brew small flights,
-          and share sourcing stories from Taiwan and upcoming single-origin lots.
+          Meet us at Monterey County markets (and beyond). We pour by the cup, demonstrate
+          traditional brewing, and share sourcing stories from Taiwan.
         </p>
         <Link className="text-link" to="/contact">
           Get the market schedule →

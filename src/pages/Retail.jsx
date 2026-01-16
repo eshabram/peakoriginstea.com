@@ -9,8 +9,9 @@ const Retail = () => {
   const { addToCart, cart, cartTotal } = useStore()
 
   const filteredProducts = useMemo(() => {
-    if (activeFilter === 'All') return products
-    return products.filter((item) => item.category === activeFilter)
+    const activeItems = products.filter((item) => item.active)
+    if (activeFilter === 'All') return activeItems
+    return activeItems.filter((item) => item.category === activeFilter)
   }, [activeFilter])
 
   return (
@@ -38,26 +39,33 @@ const Retail = () => {
         ))}
       </div>
 
-      <div className="grid">
-        {filteredProducts.map((item) => (
-          <article key={item.id} className="product-card">
-            <div className="badge">{item.badge}</div>
-            <h3>{item.name}</h3>
-            <p className="muted">{item.description}</p>
-            <p className="notes">{item.notes}</p>
-            <div className="card-footer">
-              <span>${item.price}</span>
-              <button
-                type="button"
-                className="btn small primary"
-                onClick={() => addToCart(item)}
-              >
-                Add to cart
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <p className="muted">Retail drop coming soon.</p>
+      ) : (
+        <div className="grid">
+          {filteredProducts.map((item) => (
+            <article key={item.id} className="product-card">
+              <div className="badge">{item.badge}</div>
+              {item.image && (
+                <img className="product-image" src={item.image} alt={item.name} loading="lazy" />
+              )}
+              <h3>{item.name}</h3>
+              <p className="muted">{item.description}</p>
+              <p className="notes">{item.notes}</p>
+              <div className="card-footer">
+                <span>${item.price}</span>
+                <button
+                  type="button"
+                  className="btn small primary"
+                  onClick={() => addToCart(item)}
+                >
+                  Add to cart
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
 
       <aside className="cart-preview">
         <div>
